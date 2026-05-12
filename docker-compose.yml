@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: asterbridge-postgres
+    environment:
+      POSTGRES_DB: asterbridge
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d asterbridge"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - asterbridge_postgres_data:/var/lib/postgresql/data
+
+  cube:
+    image: cubejs/cube:latest
+    container_name: asterbridge-cube
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "4000:4000"
+    environment:
+      CUBEJS_DEV_MODE: "true"
+      CUBEJS_API_SECRET: mysecretkey123
+      CUBEJS_DB_TYPE: postgres
+      CUBEJS_DB_HOST: postgres
+      CUBEJS_DB_PORT: "5432"
+      CUBEJS_DB_NAME: asterbridge
+      CUBEJS_DB_USER: postgres
+      CUBEJS_DB_PASS: postgres
+      CUBEJS_SCHEMA_PATH: model
+    volumes:
+      - ./cube:/cube/conf
+
+volumes:
+  asterbridge_postgres_data:

@@ -1,0 +1,17 @@
+{
+  "name": "asterbridge-poc",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "axios": "^1.16.0",
+    "react": "latest",
+    "react-dom": "latest",
+    "recharts": "^3.8.1",
+    "vite": "^5.4.21"
+  }
+}

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+vite.*.log
+cube/.cubestore/
+database/data/seed_from_superstore.generated.sql
